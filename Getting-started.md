@@ -12,12 +12,12 @@ This repository template is intended to provide an organizational scheme that be
 
 The following are recommended skills to be comfortable with before contributing to this repository and project:
 
-- [ ] Familiarity with the directory structure and the purpose of each 1st and 2nd level directory.
-- [ ] Proficiency in using [Markdown syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
-- [ ] [Creating Dockerfiles and building Docker images](https://stackify.com/docker-build-a-beginners-guide-to-building-docker-images/) for x86_64 and ARM64 computer architectures.
-- [ ] Creating Jupyter notebooks and using the [JupyterLab environment](https://jupyter.org/).
-- [ ] Creating [GitHub issues](https://github.com/features/issues).
-- [ ] Conceptual understanding of [GitFlow](https://ericmjl.github.io/essays-on-data-science/workflow/gitflow/).
-- [ ] Git [pulls](https://www.git-scm.com/docs/git-pull), [commits](https://www.git-scm.com/docs/git-commit), and [pushes](https://www.git-scm.com/docs/git-push).
-- [ ] Git [branching](https://git-scm.com/docs/git-branch) and submitting [pull requests](https://docs.github.com/en/pull-requests).
-- [ ] Resolving git [merge conflicts](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/about-merge-conflicts) and understanding file [diffs](https://www.freecodecamp.org/news/git-diff-command/).
+* Familiarity with the directory structure and the purpose of each 1st and 2nd level directory.
+* Proficiency in using [Markdown syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
+* [Creating Dockerfiles and building Docker images](https://stackify.com/docker-build-a-beginners-guide-to-building-docker-images/) for x86_64 and ARM64 computer architectures.
+* Creating Jupyter notebooks and using the [JupyterLab environment](https://jupyter.org/).
+* Creating [GitHub issues](https://github.com/features/issues).
+* Conceptual understanding of [GitFlow](https://ericmjl.github.io/essays-on-data-science/workflow/gitflow/).
+* Git [pulls](https://www.git-scm.com/docs/git-pull), [commits](https://www.git-scm.com/docs/git-commit), and [pushes](https://www.git-scm.com/docs/git-push).
+* Git [branching](https://git-scm.com/docs/git-branch) and submitting [pull requests](https://docs.github.com/en/pull-requests).
+* Resolving git [merge conflicts](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/about-merge-conflicts) and understanding file [diffs](https://www.freecodecamp.org/news/git-diff-command/).
