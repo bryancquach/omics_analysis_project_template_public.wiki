@@ -57,10 +57,10 @@ All of these scripts provide the template code for command line argument parsing
 
 ## `0000` subdirectory templates
 
-The nested directory structure for analysis types and iterations can become cumbersome to create manually. Luckily, all analysis iterations follow the same basic structure:
+The nested directory structure for task types and iterations can become cumbersome to create manually. Luckily, all task iterations follow the same basic structure:
 
 ```
-analysis/1_munging/0000
+task/1_munging/0000
 ├── 0001
 │   ├── code
 │   ├── figures
@@ -69,23 +69,23 @@ analysis/1_munging/0000
 └── README.md
 ```
 
-In `analysis/`, the `1_munging`, `2_eda`, and `3_modeling_and_inference` subdirectories each have a subdirectory `0000`. This can be used to quickly and programmatically create a new analysis iteration directory structure. For instance, if you wanted to create a new analysis type `analysis/1_munging/0001`, you could do so with the command
+In `task/`, the `1_munging`, `2_eda`, and `3_modeling_and_inference` subdirectories each have a subdirectory `0000`. This can be used to quickly and programmatically create a new analysis iteration directory structure. For instance, if you wanted to create a new analysis type `task/1_munging/0001`, you could do so with the command
 
 ```bash
 # From base directory of the repo
-cp -r analysis/1_munging/0000 analysis/1_munging/0001
+cp -r task/1_munging/0000 task/1_munging/0001
 ```
 
-If you just need to create a new iteration within an existing analysis type, the `0000` template directory can still be used. For example, if we wanted to add iteration `0002` to `analysis/1_munging/0001`, you would use the following command
+If you just need to create a new iteration within an existing analysis type, the `0000` template directory can still be used. For example, if we wanted to add iteration `0002` to `task/1_munging/0001`, you would use the following command
 
 ```bash
-cp -r analysis/1_munging/0000/0001 analysis/1_munging/0001/0002
+cp -r task/1_munging/0000/0001 task/1_munging/0001/0002
 ```
 
 Executing both of the above example commands would result in the following subdirectory structure:
 
 ```
-analysis/1_munging/0001
+task/1_munging/0001
 ├── 0001
 │   ├── code
 │   ├── figures
@@ -107,7 +107,7 @@ analysis/1_munging/0001
 
 On a Windows local machine running WSL (Windows Subsystem for Linux), you may occasionally see something like this when trying to open a Jupyter Lab session in a web browser: <br />
 
-![image](https://github.com/bquach_rtiintl/omics_analysis_project_template/assets/88448803/47c584ad-c384-476c-9023-084d75364348)
+![image](https://github.com/user-attachments/assets/01cfa657-c480-4c5e-860e-338555d112fe)
 
 <br />
 
