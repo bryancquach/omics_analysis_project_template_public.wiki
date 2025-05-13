@@ -276,7 +276,7 @@ docker run \
 
 In this example the input data is visible to the Docker container through `/${repo_name}` and the output file is written there as well. On the host machine the output file will then be visible under `/shared/${repo_name}`. 
 
-Non-interactive use of Docker containers is also useful for custom scripts that you write for a specific analysis in `analysis/*/*/*/code/` or that you store in `src/`. For example, suppose you had a repository named `git_repos1`. If you had a custom Python script at `/shared/git_repos1/src/python/my_script.py` that accepts a single text file as input and for which the Docker container `xyz/my_container:202401251520_x86_64` had all the dependencies, you could run the script as follows:
+Non-interactive use of Docker containers is also useful for custom scripts that you write for a specific task in `task/*/*/*/code/` or that you store in `src/`. For example, suppose you had a repository named `git_repos1`. If you had a custom Python script at `/shared/git_repos1/src/python/my_script.py` that accepts a single text file as input and for which the Docker container `xyz/my_container:202401251520_x86_64` had all the dependencies, you could run the script as follows:
 
 ```bash
 # Docker example command
@@ -474,39 +474,6 @@ srun \
 More details about `srun` options can be found [here](https://slurm.schedmd.com/srun.html). Use the `sinfo` command to see a list of partitions that can be used for `<PARTITION NAME>`. The `--nodes=1` option is specified when you want to prevent anyone else submitting jobs to the compute node EC2 instance that you will be using. You can view the status of your SLURM job using `squeue`, and you can see if your compute node has started initializing through the EC2 console. The process can sometimes take 10-20 minutes. If using a partition with spot EC2 instances and 30 minutes passes with no indication of instance initialization progress, consider switching to a partition that uses on-demand EC2 instances. Once the interactive job starts, your head node bash session will become a compute node bash session. At this point you can execute a `docker run` command to start Jupyter Lab. As before, the URL you enter into your web browser will need to be modified with the correct host port number and the public IPv4 address of the compute node EC2 instance (locate this through the EC2 console by searching the EC2 instance list using the name of your ParallelCluster configuration).
 
 </details>
-
----
-
-### Using Jupyter on the RTI Bio Research Machine (the "Analytics Sandbox")
-
-<details>
-
-<summary>Expand section for details</summary>
-
-The [sandbox server](https://github.com/rti-international/Bio-research-machine) is a computing environment where users do not have `root` user administrative privileges. The constraints can sometimes cause issues with Docker containers that write to the host filesystem and that are not run as a `root` user. A [workaround for directory and file permission issues](https://github.com/rti-international/Bio-research-machine/issues/183#issuecomment-2155082777) on the sandbox is to use the `/shared` directory since default group ownership in the directory is set to `rti`, and all users are assigned to this group. Note however, that files inactive for 30 days in this directory will be deleted automatically.
-
-To avoid issues with Docker writing to the sandbox file system with permissions that prevent users from modifying host system files outside a Docker container, the container can be run as `root` and `rti` group ID can be provided to `docker run -u`. If issues persist, the utility script `src/bash/docker_bash_quickstart.sh` can be used to modify files or file permissions.
-
-```sh
-# Get group ID for 'rti'
-gid=$(getent group rti | cut --delimiter ':' --fields 3)
-
-repo_name=<repository name>
-host_port=<host port number>
-
-# Start Jupyter Lab in Docker
-docker run \
-  -p ${host_port}:8888 \
-  -v /<host system path to repo>/${repo_name}:/${repo_name} \
-  --rm \
-  -u root:${gid} \
-  -t <Docker user>/<Docker image>:<image tag> \
-  jupyter lab --allow-root /${repo_name}
-```
-
-</details>
-
-
 
 ---
 ## Code linting for Python and R
