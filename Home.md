@@ -1,1 +1,1 @@
-Welcome to the omics_analysis_project_template_public wiki!
+Welcome to the omics_analysis_project_template wiki!
