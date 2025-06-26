@@ -1,1 +1,1 @@
-Welcome to the omics_analysis_project_template wiki!
+See the pages linked in the sidebar for helpful resources.
